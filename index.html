@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LN // F1 Pilóta — Hivatalos oldal (inspiráció)</title>
+  <meta name="description" content="Lando Norris stílusú, F1 témájú promó oldal — demó." />
+
+  <!-- Google Font (Inter) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --bg-soft: #121212;
+      --card: #161616;
+      --text: #f5f5f5;
+      --muted: #b8b8b8;
+      --primary: #ffdb4d; /* papaya / LN sárga vibes */
+      --accent: #00d2ff;  /* kék highlight */
+      --danger: #ff5c5c;
+      --ring: rgba(255,219,77,0.35);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius-lg: 26px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 70% -10%, #1c1c1c 0%, var(--bg) 60%) fixed;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ====== NAVBAR ====== */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(120%) blur(8px);
+      background: linear-gradient(180deg, rgba(10,10,10,0.9), rgba(10,10,10,0.5));
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; gap: 16px; justify-content: space-between;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .5px;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: conic-gradient(from 120deg, var(--primary), #fff06a 40%, #ffd100 60%, #ffb300 90%);
+      box-shadow: inset 0 0 0 2px #111, 0 6px 18px rgba(255,219,77,0.25);
+    }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { opacity: .9; font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { opacity: 1; }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--primary); color: #121212; font-weight: 800; padding: 10px 16px; border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(255,219,77,0.35);
+      border: 1px solid rgba(0,0,0,0.2);
+      transition: transform .15s ease, box-shadow .2s ease;
+    }
+    .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(255,219,77,0.45); }
+
+    .hamburger { display: none; background: transparent; border: 0; color: var(--text); }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hamburger { display: inline-flex; padding: 8px; }
+      .mobile-menu { display: none; }
+      .mobile-menu.open { display: grid; gap: 10px; padding: 12px 20px 18px; }
+      .mobile-menu a, .mobile-menu button { padding: 10px 12px; border-radius: 10px; background: #141414; border: 1px solid #222; }
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      position: relative; overflow: clip;
+      max-width: 1200px; margin: 22px auto; padding: 24px 20px 10px;
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px;
+    }
+    .hero-left {
+      background: linear-gradient(180deg, #121212, #0c0c0c);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius-lg);
+      padding: 28px; box-shadow: var(--shadow);
+      position: relative; isolation: isolate;
+    }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; border: 1px solid #262626; background: #0f0f0f; color: var(--muted); font-size: 12px; }
+    .hero-title { font-size: clamp(28px, 4.4vw, 58px); line-height: 1.05; margin: 16px 0 12px; letter-spacing: -0.02em; }
+    .hero-title strong { color: var(--primary); text-shadow: 0 10px 30px rgba(255,219,77,0.2); }
+    .hero-sub { color: var(--muted); font-size: clamp(14px, 1.6vw, 18px); }
+    .hero-actions { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; font-weight: 700; border: 1px solid #2a2a2a; background: #141414; }
+    .btn:hover { border-color: #3a3a3a; }
+
+    .hero-right {
+      display: grid; gap: 22px;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--card), #121212);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .count { text-align: center; padding: 14px 8px; border: 1px dashed #2a2a2a; border-radius: 12px; }
+    .count b { font-size: clamp(20px, 4vw, 34px); display: block; }
+    .count span { color: var(--muted); font-size: 12px; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat { padding: 16px; border-radius: 14px; background: #0f0f0f; border: 1px solid #242424; text-align: center; }
+    .stat b { font-size: 22px; display: block; }
+    .stat span { color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    /* ====== SECTIONS ====== */
+    section { max-width: 1200px; margin: 28px auto; padding: 0 20px; }
+    .section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .section-title h2 { margin: 0; font-size: clamp(22px, 3vw, 32px); }
+    .section-title p { color: var(--muted); margin: 0; }
+
+    /* Schedule */
+    .schedule { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .event { background: #0f0f0f; border: 1px solid #232323; border-radius: 14px; padding: 14px; display: grid; gap: 6px; }
+    .event small { color: var(--muted); }
+    .event strong { font-size: 18px; }
+    .event .tag { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; border: 1px solid #2a2a2a; padding: 4px 8px; font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 900px) { .schedule { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 620px) { .schedule { grid-template-columns: 1fr; } }
+
+    /* Grid cards */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+
+    .news { background: #0f0f0f; border: 1px solid #232323; border-radius: 16px; overflow: hidden; display: grid; grid-template-rows: 170px auto; }
+    .news .thumb { background: linear-gradient(135deg, #1f1f1f, #0b0b0b); display: grid; place-items: center; font-weight: 800; font-size: 28px; color: var(--primary); letter-spacing: .1em; }
+    .news .body { padding: 14px; display: grid; gap: 8px; }
+    .news h3 { margin: 0; font-size: 18px; }
+    .news p { margin: 0; color: var(--muted); }
+
+    /* Gallery */
+    .gallery { position: relative; border-radius: 18px; overflow: clip; border: 1px solid #222; }
+    .gallery-track { display: flex; overflow: auto; scroll-snap-type: x mandatory; gap: 10px; padding: 10px; }
+    .gallery-track img { height: 240px; width: auto; border-radius: 14px; scroll-snap-align: start; }
+    .gallery-controls { position: absolute; inset: auto 10px 10px auto; display: flex; gap: 8px; }
+    .ctrl { background: #101010; border: 1px solid #2a2a2a; border-radius: 10px; padding: 8px 10px; }
+
+    /* Footer */
+    footer { margin: 40px 0 30px; text-align: center; color: var(--muted); }
+    footer a { color: var(--primary); }
+
+    /* Focus outlines */
+    :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header class="nav" id="top">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Főoldal">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>LN // F1</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Fő navigáció">
+        <a href="#hirek">Hírek</a>
+        <a href="#menetrend">Menetrend</a>
+        <a href="#galeria">Galéria</a>
+        <a href="#merch">Merch</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="cta-btn" href="#jegyek" role="button">Jegyek & Tour</a>
+        <button class="hamburger" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menü">
+          ☰
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mobile-menu" role="dialog" aria-label="Mobil menü">
+      <a href="#hirek">Hírek</a>
+      <a href="#menetrend">Menetrend</a>
+      <a href="#galeria">Galéria</a>
+      <a href="#merch">Merch</a>
+      <a class="cta-btn" href="#jegyek">Jegyek & Tour</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <span class="hero-badge">🚥 Pályára fel</span>
+        <h1 class="hero-title">Hivatalos <strong>F1</strong> pilóta oldal — inspirálva Lando Norris világából</h1>
+        <p class="hero-sub">Kulisszák mögötti tartalmak, futam menetrend, hírek és merch egy helyen. Modern, gyors, reszponzív felépítés — tiszta HTML/CSS/JS.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#hirek">Utolsó hírek</a>
+          <a class="btn" href="#menetrend">Következő futam</a>
+          <a class="btn" href="#merch">Merch shop</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="card">
+          <h3>Következő futamig</h3>
+          <div class="countdown" data-datetime="2025-11-16T13:00:00">
+            <div class="count"><b id="d">00</b><span>Nap</span></div>
+            <div class="count"><b id="h">00</b><span>Óra</span></div>
+            <div class="count"><b id="m">00</b><span>Perc</span></div>
+            <div class="count"><b id="s">00</b><span>Mp</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Statisztikák (demo)</h3>
+          <div class="stats">
+            <div class="stat"><b data-counter="16">0</b><span>Pódium</span></div>
+            <div class="stat"><b data-counter="2">0</b><span>Győzelem</span></div>
+            <div class="stat"><b data-counter="12">0</b><span>Rajtelsőség</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HÍREK -->
+    <section id="hirek">
+      <div class="section-title">
+        <h2>Hírek</h2>
+        <p>Legfrissebb történetek és közlemények</p>
+      </div>
+      <div class="grid" id="newsGrid">
+        <!-- JS tölti be minta adatokból -->
+      </div>
+    </section>
+
+    <!-- MENETREND -->
+    <section id="menetrend">
+      <div class="section-title">
+        <h2>Szezon menetrend</h2>
+        <p>Következő 6 állomás</p>
+      </div>
+      <div class="schedule" id="schedule">
+        <!-- JS tölti -->
+      </div>
+    </section>
+
+    <!-- GALÉRIA -->
+    <section id="galeria">
+      <div class="section-title">
+        <h2>Galéria</h2>
+        <p>Pillanatok a pályáról és azon kívül</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-track" id="galleryTrack" aria-label="Képgaléria">
+          <!-- Helykitöltő képek (royalty free URL-ek vagy sajátok helye) -->
+          <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1600&auto=format&fit=crop" alt="F1 boxutca" />
+          <img src="https://images.unsplash.com/photo-1518397387277-7843f7251311?q=80&w=1600&auto=format&fit=crop" alt="Versenyautó közelről" />
+          <img src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5a?q=80&w=1600&auto=format&fit=crop" alt="Esős futam" />
+          <img src="https://images.unsplash.com/photo-1531012278403-e6d9a0dde0b6?q=80&w=1600&auto=format&fit=crop" alt="Kanyar csúcspont" />
+        </div>
+        <div class="gallery-controls">
+          <button class="ctrl" id="prev">‹</button>
+          <button class="ctrl" id="next">›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MERCH / CTA -->
+    <section id="merch">
+      <div class="section-title">
+        <h2>Merch & Jegyek</h2>
+        <p>Támogasd a csapatot és készülj a következő hétvégére!</p>
+      </div>
+      <div class="grid">
+        <article class="news">
+          <div class="thumb">TEE</div>
+          <div class="body">
+            <h3>Team Tee — Sárga/Fekete</h3>
+            <p>Limitált kiadás, puha pamut, prémium nyomat.</p>
+            <a class="btn" href="#">Kosárba</a>
+          </div>
+        </article>
+        <article class="news">
+          <div class="thumb">CAP</div>
+          <div class="body">
+            <h3>Snapback Cap</h3>
+            <p>Ívelt sild, állítható pánt, ikonikus logó.</p>
+            <a class="btn" href="#">Kosárba</a>
+          </div>
+        </article>
+        <article class="news" id="jegyek">
+          <div class="thumb">GP</div>
+          <div class="body">
+            <h3>Jegyek — Következő GP</h3>
+            <p>Váltsd meg a helyed a lelátón. VIP és paddock opciók is.</p>
+            <a class="cta-btn" href="#">Vásárlás</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Készült demó célra. <a href="https://landonorris.com/" target="_blank" rel="noopener">Eredeti inspiráció</a> — ne másold a tartalmat, képeket egy az egyben.
+  </footer>
+
+  <script>
+    // ===== Mobile menu toggle =====
+    const burger = document.querySelector('.hamburger');
+    const mobile = document.getElementById('mobileMenu');
+    burger?.addEventListener('click', () => {
+      const open = mobile.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    // ===== Countdown (állítsd a data-datetime értékét a következő futamra) =====
+    const cd = document.querySelector('.countdown');
+    const dEl = document.getElementById('d');
+    const hEl = document.getElementById('h');
+    const mEl = document.getElementById('m');
+    const sEl = document.getElementById('s');
+
+    function tick() {
+      const target = new Date(cd.dataset.datetime).getTime();
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+      const days = Math.floor(diff / (1000*60*60*24)); diff -= days*24*60*60*1000;
+      const hours = Math.floor(diff / (1000*60*60)); diff -= hours*60*60*1000;
+      const mins = Math.floor(diff / (1000*60)); diff -= mins*60*1000;
+      const secs = Math.floor(diff / 1000);
+      dEl.textContent = String(days).padStart(2, '0');
+      hEl.textContent = String(hours).padStart(2, '0');
+      mEl.textContent = String(mins).padStart(2, '0');
+      sEl.textContent = String(secs).padStart(2, '0');
+    }
+    setInterval(tick, 1000); tick();
+
+    // ===== Animated counters =====
+    const counters = document.querySelectorAll('[data-counter]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target; const target = +el.dataset.counter; let cur = 0;
+          const step = Math.max(1, Math.round(target / 60));
+          const int = setInterval(() => { cur += step; if (cur >= target) { cur = target; clearInterval(int); } el.textContent = cur; }, 18);
+          io.unobserve(el);
+        }
+      });
+    }, { threshold: .6 });
+    counters.forEach(c => io.observe(c));
+
+    // ===== News (mock) =====
+    const newsData = [
+      { title: 'Top3 időmérőn', text: 'Erős tempó a Q3-ban, rajtrács 2. sor.', tag: 'Hivatalos' },
+      { title: 'Új sisak dizájn', text: 'Limitált versenyhétvégi design és jótékonyság.', tag: 'Lifestyle' },
+      { title: 'Setup finomhangolás', text: 'Középső szektorban nagy előrelépés.', tag: 'Technika' },
+    ];
+    const newsGrid = document.getElementById('newsGrid');
+    newsData.forEach(n => {
+      const card = document.createElement('article');
+      card.className = 'news';
+      card.innerHTML = `
+        <div class="thumb">NEWS</div>
+        <div class="body">
+          <h3>${n.title}</h3>
+          <p>${n.text}</p>
+          <span class="tag">${n.tag}</span>
+        </div>`;
+      newsGrid.appendChild(card);
+    });
+
+    // ===== Schedule (mock) =====
+    const scheduleData = [
+      { when: '2025. nov 16.', gp: 'Las Vegas GP', tag: 'Éjszakai futam' },
+      { when: '2025. nov 23.', gp: 'Qatar GP', tag: 'Sivatagi körülmények' },
+      { when: '2025. dec 07.', gp: 'Abu Dhabi GP', tag: 'Szezonzáró' },
+      { when: '2026. márc 09.', gp: 'Bahrain GP', tag: 'Szezonnyitó' },
+      { when: '2026. márc 16.', gp: 'Saudi Arabia GP', tag: 'Utcai pálya' },
+      { when: '2026. márc 30.', gp: 'Australia GP', tag: 'Albert Park' },
+    ];
+    const schedule = document.getElementById('schedule');
+    scheduleData.forEach(e => {
+      const el = document.createElement('div');
+      el.className = 'event';
+      el.innerHTML = `<small>${e.when}</small><strong>${e.gp}</strong><span class="tag">${e.tag}</span>`;
+      schedule.appendChild(el);
+    });
+
+    // ===== Gallery controls (simple scroll) =====
+    const track = document.getElementById('galleryTrack');
+    document.getElementById('prev').addEventListener('click', () => track.scrollBy({ left: -400, behavior: 'smooth' }));
+    document.getElementById('next').addEventListener('click', () => track.scrollBy({ left: +400, behavior: 'smooth' }));
+
+    // ===== Smooth scroll for same-page anchors =====
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          e.preventDefault();
+          document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          mobile.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      })
+    });
+  </script>
+</body>
+</html>
